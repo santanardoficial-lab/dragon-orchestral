@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.22)
+project(DragonOrchestralPro VERSION 1.0.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.8 GIT_SHALLOW ON)
+FetchContent_MakeAvailable(JUCE)
+juce_add_plugin(DOP COMPANY_NAME "Dragon Audio Instruments" PLUGIN_MANUFACTURER_CODE Drgn PLUGIN_CODE Dop1
+  FORMATS VST3 Standalone PRODUCT_NAME "DRAGON ORCHESTRAL PRO" IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE VST3_CATEGORIES Instrument Synth)
+juce_add_binary_data(Art SOURCES Assets/ui.png)
+target_sources(DOP PRIVATE Source/Plugin.cpp)
+target_compile_definitions(DOP PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(DOP PRIVATE Art juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
